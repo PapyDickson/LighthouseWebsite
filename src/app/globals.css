@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Brand-mapped shadcn/ui theme tokens (HSL channels) */
+    --background: 0 0% 100%;
+    --foreground: 213 68% 15%; /* navy */
+
+    --card: 0 0% 100%;
+    --card-foreground: 213 68% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 213 68% 15%;
+
+    --primary: 213 68% 15%; /* navy */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 38 51% 92%; /* sand */
+    --secondary-foreground: 213 68% 15%;
+
+    --muted: 38 38% 95%;
+    --muted-foreground: 212 20% 38%;
+
+    --accent: 38 79% 56%; /* gold */
+    --accent-foreground: 213 68% 15%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 212 22% 86%;
+    --input: 212 22% 86%;
+    --ring: 202 72% 36%; /* oceanBlue — visible on-brand focus */
+
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  html {
+    scroll-behavior: smooth;
+    /* Offset in-page anchors so the sticky header doesn't cover headings */
+    scroll-padding-top: 5rem;
+  }
+}
+
+@layer utilities {
+  /* Scroll-triggered entrance animation (CSS-only, see ScrollReveal) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.7s ease-out,
+      transform 0.7s ease-out;
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+}
